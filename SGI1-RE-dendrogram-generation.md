@@ -11,10 +11,12 @@ Subsequently, BLASTn was used to screen samples under investigation for the carr
 
 Following this, BLAST data for each assembly was tagged with the filename and concatenated into a single file:
 
-``` cd output;
-    for f in *.out;
-    do paste $f <(yes $f | head -n $(cat $f | wc -l)) > $f.new;
-    done;
-    cat *.new > CD-hit_SGI1-REs.txt```
+``` 
+cd output;
+for f in *.out;
+do paste $f <(yes $f | head -n $(cat $f | wc -l)) > $f.new;
+done;
+cat *.new > CD-hit_SGI1-REs.txt
+```
 
 Afterwards, a custom R script available  was used to generate a dendrogram that could be used to inform the presence of different SGI1-RE variants within the collection.
